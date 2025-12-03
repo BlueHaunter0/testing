@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Testing Website</title>
+<style>
+    body {
+        background: black;
+        color: #00ff55;
+        font-family: "Courier New", monospace;
+        padding: 20px;
+    }
+    #terminal {
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+        border: 1px solid #00ff55;
+        padding: 20px;
+        border-radius: 8px;
+        min-height: 300px;
+    }
+    input {
+        width: 100%;
+        background: black;
+        color: #00ff55;
+        border: none;
+        border-bottom: 1px solid #00ff55;
+        font-family: "Courier New", monospace;
+        padding: 8px;
+        font-size: 18px;
+        outline: none;
+    }
+    .hidden { display: none; }
+    a { color: #00ff55; }
+</style>
+</head>
+<body>
+
+<div id="terminal">
+    <div id="homePage">
+        <h2>Testing Website</h2>
+        <p>hello there. this is a website for ethical hackers or programmers to hack or do testing. 
+        you can hack it, test it, do tests on it, kiss it, I don't care. but please don't harm the site in any way. 
+        happy hacking! btw there might possibly be a secret web page. lets see if you can find it.</p>
+
+        <br><br>
+        <p>Enter secret code:</p>
+        <input id="codeInput" placeholder="type something..." autocomplete="off" />
+    </div>
+
+    <div id="adminPage" class="hidden">
+        <h2>🚨 ADMIN AREA 🚨</h2>
+        <p>Welcome to the hidden admin page.</p>
+        <p>This page was unlocked using the secret access code. well thats it. </p>
+        <br>
+        <a href="#" onclick="loadHome()">Go Back</a>
+    </div>
+</div>
+
+<script>
+    const SECRET = "Sigm@ohi0letMein123ggez";
+
+    document.getElementById("codeInput").addEventListener("keyup", function(e) {
+        if (e.key === "Enter") {
+            let value = e.target.value.trim();
+
+            if (value === SECRET) {
+                loadAdmin();
+            } else {
+                alert("Invalid code.");
+            }
+        }
+    });
+
+    function loadAdmin() {
+        document.getElementById("homePage").classList.add("hidden");
+        document.getElementById("adminPage").classList.remove("hidden");
+    }
+
+    function loadHome() {
+        document.getElementById("adminPage").classList.add("hidden");
+        document.getElementById("homePage").classList.remove("hidden");
+        document.getElementById("codeInput").value = "";
+    }
+</script>
+
+</body>
+</html>
